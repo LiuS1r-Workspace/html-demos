@@ -860,7 +860,6 @@ function showDetail(project, editable = true) {
   if (project.milestoneMonth) fields.append(pair("内部节点月份",project.milestoneMonth));
   if (project.designSchedule) fields.append(pair("ID 方案排期（12月9日阶段性汇报）",project.designSchedule,true));
   if (project.timeRange) fields.append(pair("评审时段",project.timeRange));
-  if (project.sourceRow) fields.append(pair("来源行号","第 " + project.sourceRow + " 行"));
   const content = [heading,fields];
   byId("detail-content").replaceChildren(...content);
   byId("detail").showModal();
