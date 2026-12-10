@@ -862,14 +862,6 @@ function showDetail(project, editable = true) {
   if (project.timeRange) fields.append(pair("评审时段",project.timeRange));
   if (project.sourceRow) fields.append(pair("来源行号","第 " + project.sourceRow + " 行"));
   const content = [heading,fields];
-  if (editable) {
-    const edit = make("button",{class:"button primary",type:"button"},"编辑项目");
-    edit.addEventListener("click", () => {
-      byId("detail").close();
-      showEditor(project);
-    });
-    content.push(make("div",{class:"actions"},edit));
-  }
   byId("detail-content").replaceChildren(...content);
   byId("detail").showModal();
 }
