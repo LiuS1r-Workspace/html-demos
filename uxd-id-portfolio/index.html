@@ -107,7 +107,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 :root {
   color-scheme: light;
-  --paper:#faf9fa; --white:#fff; --ink:#1e0013; --muted:#4e444e;
+  --paper:#f4f3f2; --white:#fff; --ink:#1e0013; --muted:#4e444e;
   --line:#e6e2e4; --tint:#f2eff1; --accent:#294e95; --signal:#64131e;
   --radius:10px; --lenovo-red:#e1251b;
   --lenovo-font-doc:Arial, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
@@ -137,10 +137,9 @@ h1,h2,h3,h4,p,dd,dl { margin:0; }
 .button:hover { border-color:#aba8b1; background:#f8f7f8; }
 .button.primary { background:var(--lenovo-red); color:white; border-color:var(--lenovo-red); }
 .button.primary:hover { background:#b8252e; }
-.hero { display:grid; grid-template-columns:minmax(215px,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(30px,5vw,72px); padding:31px 4px 25px; }
+.hero { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:14px; padding:clamp(24px,3vw,44px) 0; background:white; box-shadow:0 0 0 100vmax white; clip-path:inset(0 -100vmax); }
 .hero h1 { font-family:"Montserrat",var(--lenovo-font-doc); font-size:clamp(29px,3.45vw,47px); font-weight:700; line-height:1.3; color:#b84e22; letter-spacing:-.025em; }
-.hero { background:white; padding-block:clamp(24px,3vw,44px); box-shadow:0 0 0 100vmax white; clip-path:inset(0 -100vmax); }
-.hero .identity { width:100%; max-width:none; gap:19px; }
+.hero .identity { width:100%; max-width:none; gap:19px; padding-right:clamp(20px,3vw,48px); }
 .report-identity > div,.report-scope > div { display:grid; grid-template-columns:82px minmax(0,1fr); align-items:baseline; padding:8px 0; font-size:15px; line-height:1.5; }
 .report-identity > div + div { border-top:1px solid #e1e4e7; }
 .hero dt { color:#626b77; }
@@ -171,17 +170,19 @@ h2 { font-size:clamp(28px,2.3vw,34px); font-weight:700; letter-spacing:-.02em; l
 
 .showcase { padding:19px 0 24px; border-block:1px solid var(--line); }
 .showcase h2 { font-size:22px; margin-bottom:13px; }
-.showcase-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:14px; }
-.showcase-card { --card-accent:#a74c27; position:relative; display:flex; flex-direction:column; min-width:0; padding:20px; border:1px solid #dedbd7; border-radius:12px; background:#fff; color:#242830; }
-.showcase-card:nth-child(3n+2) { --card-accent:#356a75; }
+.showcase-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.showcase-card { --card-accent:#e1251b; position:relative; display:flex; flex-direction:column; min-width:0; padding:18px 16px; border:1px solid #d9d5d0; border-radius:12px; background:#fff; color:#242830; box-shadow:0 1px 3px rgba(30,0,19,.05); }
+.showcase-card:nth-child(4n+2) { --card-accent:#b84e22; }
+.showcase-card:nth-child(4n+3) { --card-accent:#356a75; }
 .showcase-card--watch { --card-accent:#696575; }
 .showcase-card:hover,.showcase-card:focus-within { border-color:var(--card-accent); }
-.showcase-card h3 { margin:0; border-left:4px solid var(--card-accent); padding:0 18px 0 10px; font-size:18px; line-height:1.4; }
+.showcase-card h3 { display:flex; align-items:center; gap:9px; margin:0; padding:0 18px 0 0; font-size:18px; line-height:1.4; }
+.showcase-rank { flex:none; display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--card-accent); color:#fff; font-family:"Montserrat",var(--lenovo-font-doc); font-size:12px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
 .showcase-card .link-button { color:inherit; line-height:inherit; }
 .showcase-card .link-button::before { content:""; position:absolute; inset:0; }
-.showcase-card .link-button::after { content:""; position:absolute; top:26px; right:20px; width:7px; height:7px; border:solid #737780; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
+.showcase-card .link-button::after { content:""; position:absolute; top:24px; right:16px; width:7px; height:7px; border:solid #737780; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
 .showcase-card .project-timeline { margin:16px 0 0; }
-.showcase-owner { margin-top:6px; padding:0 0 12px 14px; border-bottom:1px solid #e7e5e2; color:#59606a; font-size:13px; }
+.showcase-owner { margin-top:6px; padding:0 0 12px 31px; border-bottom:1px solid #e7e5e2; color:#59606a; font-size:13px; }
 .timeline-slot { display:block; margin-top:2px; font-variant-numeric:tabular-nums; }
 
 .portfolio { padding:0 0 32px; }
@@ -283,16 +284,15 @@ dialog::backdrop { background:#1e001399; }
 .data-help { color:var(--muted); font-size:13px; line-height:1.5; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
-@media(max-width:950px) {
+@media(max-width:1020px) {
   .showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .wrap { width:calc(100% - 48px); }
-
-
 }
 @media(max-width:680px) {
   .wrap { width:calc(100% - 36px); }
 
   .hero { grid-template-columns:1fr; gap:16px; padding:22px 0 19px; }
+  .hero .identity { padding-right:0; }
   .identity { max-width:295px; gap:10px; }
   .site-logo { width:112px; }
   .hero-info-row { grid-template-columns:47px minmax(0,1fr); padding-top:7px; }
@@ -358,15 +358,15 @@ dialog::backdrop { background:#1e001399; }
 			c0,32.4,24.2,57.79,55.09,57.79c31.48,0,54.33-24.51,54.33-57.79C967.74,253.42,943.53,228.04,912.64,228.04" fill="#FFFFFF"></path></svg></a>
     <dl class="report-identity">
       <div><dt>部门</dt><dd>设计与体验管理中心</dd></div>
-      <div><dt>汇报性质</dt><dd>部门内部项目汇报</dd></div>
-      <div><dt>汇报团队</dt><dd>工业设计团队（ID）</dd></div>
+      <div><dt>汇报性质</dt><dd>内部汇报</dd></div>
+      <div><dt>汇报团队</dt><dd>ID 团队</dd></div>
     </dl>
   </div>
   <div class="hero-primary">
     <h1><span>UXD ID Team</span> <span>- 项目集</span></h1>
     <dl class="report-scope">
       <div><dt>资料期次</dt><dd>2026 年 12 月</dd></div>
-      <div><dt>汇报范围</dt><dd>各品牌 ID 项目进展与重点节点</dd></div>
+      <div><dt>汇报范围</dt><dd>ID 项目集合与重要节点</dd></div>
     </dl>
   </div>
 </header>
@@ -706,7 +706,7 @@ const showcaseOnlyProject = {
   startDateTime:"2026-12-07T09:30:00+08:00",
   deadline:"方案设计评审（已完成）",
   status:"后续跟进",
-  owner:"向飞"
+  owner:"向飞/王顺/志华/Cat"
 };
 let editId = null;
 let toastTimer;
@@ -887,10 +887,13 @@ function renderShowcase() {
   const projects = [...data.projects.filter(project => (isFeatured(project) || pinnedShowcaseIds.has(project.id)) && !hiddenShowcaseIds.has(project.id)),showcaseOnlyProject].sort((first,second) =>
     (rank(first.id) - rank(second.id)) || (first.milestoneDate || "9999").localeCompare(second.milestoneDate || "9999")
   );
-  const cards = projects.map(project => make("article",{
+  const cards = projects.map((project, index) => make("article",{
     class:project.milestoneDone ? "showcase-card showcase-card--watch" : "showcase-card"
   },
-    make("h3",{},itemLink(project)),
+    make("h3",{},
+      make("span",{class:"showcase-rank","aria-label":"优先级 " + (index + 1)},String(index + 1)),
+      itemLink(project)
+    ),
     make("p",{class:"showcase-owner"},"负责人 · " + (project.owner || missing)),
     projectTimeline(project, {compactSupernode:project.id === "dec-12"})
   ));
