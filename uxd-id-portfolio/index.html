@@ -450,7 +450,7 @@ dialog::backdrop { background:#1e001399; }
       "goal": "全新ID设计",
       "deadline": "",
       "progress": "包装设计",
-      "owner": "李鑫/Cat/王顺",
+      "owner": "李鑫/向飞",
       "vendor": "云天",
       "partners": "",
       "next": "",
@@ -793,6 +793,10 @@ try {
     const lecooAio = data.projects.find(project => project.id === "dec-3");
     if (lecooAio?.name === "来酷AIO 24寸") {
       lecooAio.name = inlineData.projects.find(project => project.id === lecooAio.id).name;
+    }
+    const lecooBracelet = data.projects.find(project => project.id === "dec-4");
+    if (lecooBracelet?.name === "来酷AI手链" && lecooBracelet.owner === "李鑫/Cat/王顺") {
+      lecooBracelet.owner = inlineData.projects.find(project => project.id === lecooBracelet.id).owner;
     }
   }
 } catch {
