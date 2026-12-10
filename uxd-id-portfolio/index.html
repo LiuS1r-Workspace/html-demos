@@ -365,7 +365,7 @@ dialog::backdrop { background:#1e001399; }
   <div class="hero-primary">
     <h1><span>UXD ID Team</span> <span>- 项目集</span></h1>
     <dl class="report-scope">
-      <div><dt>资料期次</dt><dd>2026 年 12 月</dd></div>
+      <div><dt>汇报日期</dt><dd>2026 年 12 月 10 日</dd></div>
       <div><dt>汇报范围</dt><dd>ID 项目集合与重要节点</dd></div>
     </dl>
   </div>
@@ -481,7 +481,8 @@ dialog::backdrop { background:#1e001399; }
       "status": "",
       "image": "",
       "sourceRow": 6,
-      "milestoneDate": ""
+      "milestoneDate": "",
+      "progressDate": "2026-12-09"
     },
     {
       "name": "开天NB P1h 天禧 icon",
@@ -787,6 +788,7 @@ try {
       const revised = inlineData.projects.find(project => project.id === kaitianM7.id);
       if (!kaitianM7.deadline) kaitianM7.deadline = revised.deadline;
       if (kaitianM7.owner === "李鑫/王顺/Cat") kaitianM7.owner = revised.owner;
+      if (!kaitianM7.progressDate) kaitianM7.progressDate = revised.progressDate;
     }
     const lecooAio = data.projects.find(project => project.id === "dec-3");
     if (lecooAio?.name === "来酷AIO 24寸") {
