@@ -3104,7 +3104,7 @@ function Presence({ show, ms = 360, cls = '', style, children, onExited, appear 
 const isTouchPhone = () => (window.matchMedia && matchMedia('(pointer: coarse)').matches) && Math.min(window.innerWidth, window.innerHeight) < 600;
 function computeLayout(land) {
   const vw = window.innerWidth, vh = window.innerHeight;
-  if (isTouchPhone()) {
+  if (isTouchPhone() || vw <= 500) {
     const portrait = vh >= vw;
     const s = (portrait ? vw : vh) / 375;
     return { mobile: true, s, sh: Math.round((portrait ? vh : vw) / s), vw, vh, portrait };
